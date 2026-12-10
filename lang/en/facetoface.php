@@ -337,7 +337,6 @@ $string['or'] = 'or';
 $string['order'] = 'Order';
 $string['partiallyfull'] = 'Partially full';
 $string['place'] = 'Room';
-$string['placeholder:coursename'] = '[coursename]';
 $string['placeholder:facetofacename'] = '[facetofacename]';
 $string['placeholder:firstname'] = '[firstname]';
 $string['placeholder:lastname'] = '[lastname]';
