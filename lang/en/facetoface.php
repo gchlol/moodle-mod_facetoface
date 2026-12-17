@@ -337,7 +337,9 @@ $string['or'] = 'or';
 $string['order'] = 'Order';
 $string['partiallyfull'] = 'Partially full';
 $string['place'] = 'Room';
+// GCHLOL: Add the [coursename] email placeholder.
 $string['placeholder:coursename'] = '[coursename]';
+// GCHLOL ends.
 $string['placeholder:facetofacename'] = '[facetofacename]';
 $string['placeholder:firstname'] = '[firstname]';
 $string['placeholder:lastname'] = '[lastname]';

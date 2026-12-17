@@ -748,6 +748,7 @@ function facetoface_delete_session($session) {
     return true;
 }
 
+// GCHLOL: Get the course name for the [coursename] email placeholder.
 /**
  * Get the formatted full name of the course a session belongs to.
  *
@@ -778,6 +779,7 @@ function facetoface_get_session_course_name(int $sessionid): string {
 
     return format_string($course->fullname, true, [ 'context' => $context ]);
 }
+// GCHLOL ends.
 
 /**
  * Substitute the placeholders in email templates for the actual data
@@ -828,11 +830,20 @@ function facetoface_email_substitutions($msg, $facetofacename, $reminderperiod, 
     }
 
     $msg = str_replace(get_string('placeholder:facetofacename', 'facetoface'), $facetofacename, $msg);
+    // GCHLOL: Replace the [coursename] placeholder.
+    $coursename = facetoface_get_session_course_name((int) $sessionid);
+    $ishtmlmessage = ($msg !== strip_tags($msg));
+    if (!$ishtmlmessage) {
+        // Plain text (e.g. the subject) would show entities like &amp; as-is.
+        $coursename = html_entity_decode($coursename, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
     $msg = str_replace(
         get_string('placeholder:coursename', 'facetoface'),
-        facetoface_get_session_course_name((int) $sessionid),
+        $coursename,
         $msg
     );
+    // GCHLOL ends.
     $msg = str_replace(get_string('placeholder:firstname', 'facetoface'), $user->firstname, $msg);
     $msg = str_replace(get_string('placeholder:lastname', 'facetoface'), $user->lastname, $msg);
     $msg = str_replace(get_string('placeholder:cost', 'facetoface'), facetoface_cost($user->id, $sessionid, $data, false), $msg);
